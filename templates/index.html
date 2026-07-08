@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPredict | AI-Powered Crop Yield Prediction</title>
+    <meta name="description" content="Predict crop yields globally using advanced AI models. Input environmental metrics like rainfall, temperature, and pesticides to get instant estimates.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="blobblob blob-1"></div>
+    <div class="blobblob blob-2"></div>
+    <div class="blobblob blob-3"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-wheat-awn"></i>
+                <span>AgriPredict</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About Project</a>
+                <a href="#predict" class="nav-link btn-nav">Get Started</a>
+            </nav>
+            <div class="nav-controls">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Agriculture Tool</span>
+                    <h1 class="hero-title">Sow the Seeds of Success with AI Predictions</h1>
+                    <p class="hero-subtitle">Optimize agricultural crop planning and food security. Predict crop yields using historical climate factors, average rainfall, pesticide inputs, and global coordinates.</p>
+                    <div class="hero-actions">
+                        <a href="#predict" class="btn btn-primary">Start Prediction <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="hero-image-wrapper">
+                        <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="Modern Smart Agriculture" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="section-header">
+                <h2 class="section-title">Why AgriPredict?</h2>
+                <p class="section-desc">Empowering farmers, researchers, and policymakers with machine learning solutions.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="feature-title">Data-Driven Accuracy</h3>
+                    <p class="feature-text">Trained on robust global crop datasets combining multiple environmental variables for high precision.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="feature-title">Instant Inference</h3>
+                    <p class="feature-text">Get predicted crop yields in seconds. Real-time REST endpoints provide prediction values instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+                    <h3 class="feature-title">Climatic Integration</h3>
+                    <p class="feature-text">Directly factors in annual rainfall and average temperatures to reflect climatic trends accurately.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3 class="feature-title">Multicrop Support</h3>
+                    <p class="feature-text">Compare yield statistics for multiple crop types like Wheat, Rice, Potatoes, Yams, and Maize.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Project Section -->
+        <section id="about" class="about">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2 class="section-title">About the Project</h2>
+                    <p class="about-text">
+                        AgriPredict uses machine learning to bridge the gap between environmental inputs and agricultural planning. Crop yields fluctuate due to a mix of climatic conditions and pesticide management. This project creates an optimized pathway for predicting crop yield metrics based on user inputs.
+                    </p>
+                    <div class="about-metrics">
+                        <div class="metric-item">
+                            <div class="metric-icon"><i class="fa-solid fa-cloud-showers-water"></i></div>
+                            <div>
+                                <h4>Rainfall Impact</h4>
+                                <p>Average annual rainfall levels (mm) directly influence hydration rates and soil health.</p>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                            <div>
+                                <h4>Temperature Variance</h4>
+                                <p>Optimal temperature ranges are crucial for crop enzyme activity and metabolic speeds.</p>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon"><i class="fa-solid fa-flask"></i></div>
+                            <div>
+                                <h4>Pesticides (Tonnes)</h4>
+                                <p>Balance pesticide application rates to protect crops while maintaining soil ecology.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-card-wrapper">
+                    <div class="glass-info-card">
+                        <h3>Model Architecture</h3>
+                        <p>Our model dynamically parses historical crop yield statistics compiled across several countries from 1990 to 2013. By using advanced regression algorithms, it evaluates patterns to estimate yield outputs with high reliability.</p>
+                        <div class="tags-container">
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Smart Farming</span>
+                            <span class="tag">Food Security</span>
+                            <span class="tag">Climate Tech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prediction Section -->
+        <section id="predict" class="predict-section">
+            <div class="section-header">
+                <h2 class="section-title">Yield Predictor</h2>
+                <p class="section-desc">Select agricultural parameters below to run the AI crop yield prediction model.</p>
+            </div>
+            
+            <div class="predictor-container">
+                <!-- Prediction Form Card -->
+                <div class="glass-card prediction-card">
+                    <form id="predictionForm" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="area" class="form-label">Country / Area</label>
+                                <div class="select-wrapper">
+                                    <select id="area" name="area" class="form-input" required>
+                                        <option value="" disabled selected>Select country...</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                </div>
+                                <span class="error-msg" id="areaError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="item" class="form-label">Crop / Item</label>
+                                <div class="select-wrapper">
+                                    <select id="item" name="item" class="form-input" required>
+                                        <option value="" disabled selected>Select crop...</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                </div>
+                                <span class="error-msg" id="itemError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="year" class="form-label">Prediction Year</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-calendar form-icon"></i>
+                                    <input type="number" id="year" name="year" class="form-input" min="1990" max="2030" value="2020" placeholder="e.g. 2024" required>
+                                </div>
+                                <span class="error-msg" id="yearError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rainfall" class="form-label">Avg. Rainfall (mm / year)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-droplet form-icon"></i>
+                                    <input type="number" id="rainfall" name="rainfall" class="form-input" step="any" min="0" placeholder="e.g. 1200" required>
+                                </div>
+                                <span class="error-msg" id="rainfallError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pesticides" class="form-label">Pesticides (Tonnes)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-flask-vial form-icon"></i>
+                                    <input type="number" id="pesticides" name="pesticides" class="form-input" step="any" min="0" placeholder="e.g. 250" required>
+                                </div>
+                                <span class="error-msg" id="pesticidesError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="temperature" class="form-label">Avg. Temperature (°C)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-temperature-three-quarters form-icon"></i>
+                                    <input type="number" id="temperature" name="temperature" class="form-input" step="any" min="-20" max="60" placeholder="e.g. 22" required>
+                                </div>
+                                <span class="error-msg" id="temperatureError"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span>Predict Crop Yield</span>
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- Loading Spinner Overlay -->
+                    <div class="loading-overlay" id="loadingOverlay">
+                        <div class="spinner-container">
+                            <div class="spinner"></div>
+                            <p class="spinner-text">Analyzing variables & computing prediction...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div class="glass-card result-card hidden" id="resultCard">
+                    <div class="result-header">
+                        <div class="result-badge"><i class="fa-solid fa-circle-check"></i> Prediction Success</div>
+                        <h3 class="result-title" id="predictedCropName">Maize</h3>
+                        <p class="result-subtitle" id="predictedLocation">India</p>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-main-val">
+                            <span class="val-number" id="yieldVal">0</span>
+                            <span class="val-unit">hg/ha</span>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="result-extra-metrics">
+                            <div class="extra-metric">
+                                <span class="metric-label">Yield (Metric Tons)</span>
+                                <span class="metric-value" id="tonVal">0.00 t/ha</span>
+                            </div>
+                            <div class="extra-metric">
+                                <span class="metric-label">Inputs Evaluated</span>
+                                <span class="metric-value">4 Factors</span>
+                            </div>
+                        </div>
+                        <div class="result-tip">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <p id="resultTipText">Excellent agricultural performance predicted for this profile.</p>
+                        </div>
+                    </div>
+                    <div class="result-footer">
+                        <button class="btn btn-secondary btn-reset" id="resetBtn">Predict Again <i class="fa-solid fa-arrows-rotate"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                    <span>AgriPredict</span>
+                </a>
+                <p>Leading agricultural yield planning. Integrating machine learning with climate patterns to feed the future.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About Project</a>
+                <a href="#predict">Get Started</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Methodology</h4>
+                <p>Inputs: Country, Crop, Year, Rainfall, Pesticide quantities, Temperature.</p>
+                <p>Outputs: Estimated Crop Yield (hectograms per hectare / tons per hectare).</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AgriPredict AI. All rights reserved. Created for production-ready deployment.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
